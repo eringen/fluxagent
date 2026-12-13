@@ -57,12 +57,12 @@ export async function main(args=process.argv.slice(2)) {
     const name=values.name||'bot';if(!/^[a-z][a-z0-9-]{0,39}$/.test(name))throw new Error('Invalid service name.');
     const quote=value=>'"'+value.replaceAll('\\','\\\\').replaceAll('"','\\"').replaceAll('%','%%').replaceAll('$','$$').replaceAll('\n','\\n')+'"';
     const cli=fileURLToPath(import.meta.url),repo=path.dirname(path.dirname(cli));
-    const unit=`[Unit]\nDescription=FluxAgent ${name}\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=simple\nWorkingDirectory=${quote(repo)}\nExecStart=${quote(process.execPath)} ${quote(cli)} start --config ${quote(path.resolve(values.config))}\nEnvironment=${quote('PATH='+(process.env.PATH||'/usr/local/bin:/usr/bin:/bin'))}\nRestart=on-failure\nRestartSec=5\nKillMode=control-group\nTimeoutStopSec=15\nUMask=0077\nNoNewPrivileges=yes\n\n[Install]\nWantedBy=default.target\n`;
+    const unit=`[Unit]\nDescription=FluxAgent ${name}\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=simple\nWorkingDirectory=${repo.replaceAll('%','%%').replaceAll(' ',String.fromCharCode(92)+'x20')}\nExecStart=${quote(process.execPath)} ${quote(cli)} start --config ${quote(path.resolve(values.config))}\nEnvironment=${quote('PATH='+(process.env.PATH||'/usr/local/bin:/usr/bin:/bin'))}\nRestart=on-failure\nRestartSec=5\nKillMode=control-group\nTimeoutStopSec=15\nUMask=0077\nNoNewPrivileges=yes\n\n[Install]\nWantedBy=default.target\n`;
     if(values.output){await fs.writeFile(values.output,unit,{flag:'wx',mode:0o600});console.log('Service file written. Review it before installing; no service was started.');}else process.stdout.write(unit);
     return;
   }
   throw new Error('Unknown command. Use --help.');
 }
-if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+if(process.argv[1] && (await fs.realpath(process.argv[1]).catch(()=>null))===fileURLToPath(import.meta.url)) {
   main().catch(error=>{console.error(error.code==='EEXIST'?'File already exists; preserved without changes.':error instanceof SyntaxError?'Configuration must be valid JSON.':error.message);process.exitCode=1;});
 }

@@ -19,3 +19,11 @@ test('setup preserves files and doctor and service generation do not connect bot
  const text=await fs.readFile(unit,'utf8');assert.match(text,/KillMode=control-group/);assert.match(text,/NoNewPrivileges=yes/);assert.ok(!text.includes('synthetic-bot-token'));
  assert.equal(spawnSync(process.execPath,[cli,'service','--config',file,'--output',unit],{stdio:'ignore'}).status,1);
 });
+
+test('server entrypoint runs from repository paths containing spaces',async t=>{
+ const {root}=await fixture(t);const repo=path.join(root,'source with spaces');
+ await fs.mkdir(repo);await fs.cp(path.resolve('src'),path.join(repo,'src'),{recursive:true});
+ await fs.symlink(path.resolve('node_modules'),path.join(repo,'node_modules'));
+ const result=spawnSync(process.execPath,[path.join(repo,'src/index.mjs'),path.join(root,'missing-config.json')],{encoding:'utf8'});
+ assert.equal(result.status,1);assert.match(result.stderr,/Bridge startup failed/);
+});

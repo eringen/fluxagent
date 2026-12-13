@@ -1,5 +1,6 @@
 import {Client,Events} from '@fluxerjs/core';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import fs from 'node:fs/promises';
 import {loadConfig,readToken} from './config.mjs';
 import {State} from './state.mjs';
@@ -25,6 +26,6 @@ export async function start(file) {
   return {client,bridge,stop};
 }
 
-if(process.argv[1] === new URL(import.meta.url).pathname) {
+if(process.argv[1] && (await fs.realpath(process.argv[1]).catch(()=>null)) === fileURLToPath(import.meta.url)) {
   start(process.argv[2]).catch(()=>{console.error('Bridge startup failed. Check private configuration, state, CLI setup, and Fluxer connectivity.');process.exitCode=1;});
 }
