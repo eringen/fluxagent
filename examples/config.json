@@ -1,0 +1,21 @@
+{
+  "instance": "https://chat.example.org",
+  "botId": "900000000000000001",
+  "allowedUsers": ["900000000000000002"],
+  "allowedGuilds": ["900000000000000003"],
+  "allowedChannels": [],
+  "workspace": "/home/alex/projects/workspace",
+  "stateDir": "/home/alex/.local/state/fluxagent/coder",
+  "tokenFile": "/home/alex/.config/fluxagent/coder/bot-token",
+  "lockFile": "/home/alex/.local/state/workspace/workspace.lock",
+  "agent": {"type": "codex", "mode": "read-only"},
+  "gitPull": false,
+  "limits": {
+    "maxQueued": 5,
+    "maxPrompt": 24000,
+    "maxResponse": 64000,
+    "maxOutput": 2097152,
+    "progressSeconds": 120,
+    "timeoutSeconds": 0
+  }
+}
