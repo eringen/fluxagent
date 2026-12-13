@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.local.json
+/data/
+/state/
+/config/
+*.log
+__pycache__/
+*.pyc
+.DS_Store

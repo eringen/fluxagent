@@ -1,0 +1,17 @@
+{
+  "name": "fluxagent",
+  "version": "0.1.0",
+  "description": "Connect Fluxer bots to local CLI agents",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {"node": ">=24.15.0"},
+  "bin": {"fluxagent": "src/cli.mjs"},
+  "scripts": {
+    "start": "node src/cli.mjs start",
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "doctor": "node src/cli.mjs doctor"
+  },
+  "dependencies": {"@fluxerjs/core": "3.5.0"}
+}
