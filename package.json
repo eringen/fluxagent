@@ -5,13 +5,23 @@
   "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": {"node": ">=24.15.0"},
-  "bin": {"fluxagent": "src/cli.mjs"},
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "bin": {
+    "fluxagent": "src/cli.mjs"
+  },
   "scripts": {
     "start": "node src/cli.mjs start",
     "test": "node --test test/*.test.mjs",
     "check": "node scripts/check.mjs",
-    "doctor": "node src/cli.mjs doctor"
+    "doctor": "node src/cli.mjs doctor",
+    "screenshots": "node scripts/screenshots.mjs"
   },
-  "dependencies": {"@fluxerjs/core": "3.5.0"}
+  "dependencies": {
+    "@fluxerjs/core": "3.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
 }

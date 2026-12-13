@@ -1,0 +1,46 @@
+[
+  {
+    "file": "project-work",
+    "channel": "project-work",
+    "title": "From a chat request to tracked work",
+    "subtitle": "Project tasks · repository fixes · shared workspace",
+    "tags": ["Explicit mentions", "Shared lock", "Final responses"],
+    "messages": [
+      {"who":"Alex", "role":"human", "time":"09:41", "text":"@Atlas Add a task to investigate stale media additions. Keep it in inbox; don't start the updater."},
+      {"who":"Atlas", "role":"bot", "time":"09:41", "text":"Saved the investigation in inbox with a delta-only scope. The media updater has not been run.", "badge":"TASK CAPTURED"},
+      {"who":"Alex", "role":"human", "time":"09:44", "text":"@Atlas Fix the dashboard so published task updates stay visible while another worker holds the workspace lock. Test it and push the changes."},
+      {"who":"Atlas", "role":"bot", "time":"09:44", "text":"Request accepted. Waiting for the shared workspace, then starting the agent."},
+      {"who":"Atlas", "role":"bot", "time":"09:47", "text":"The dashboard now reads published task snapshots independently of worker locks. The open board updated during a held-lock test. Tests passed; focused signed commits were pushed.", "badge":"VERIFIED OUTCOME"}
+    ]
+  },
+  {
+    "file": "release-work",
+    "channel": "releases",
+    "title": "One request across a release workflow",
+    "subtitle": "Version bump · package release · website deployment",
+    "tags": ["Existing CLI login", "Scoped permissions", "Per-user sessions"],
+    "messages": [
+      {"who":"Alex", "role":"human", "time":"14:10", "text":"@Atlas Bump the version of our browser library, update the README, make small signed commits, push, and publish it to npm. Then update the docs site."},
+      {"who":"Atlas", "role":"bot", "time":"14:10", "text":"Request accepted. Waiting for the shared workspace, then starting the agent."},
+      {"who":"Atlas", "role":"bot", "time":"14:12", "text":"Still working or waiting for the workspace lock (120s elapsed). Use !cancel with a mention to stop your turn.", "badge":"SAFE PROGRESS"},
+      {"who":"Atlas", "role":"bot", "time":"14:14", "text":"The package and Git tag now match at 0.8.1. Tests passed, the release is published, and the updated docs are online. The existing deployment checks passed.", "badge":"RELEASE COMPLETE"},
+      {"who":"Alex", "role":"human", "time":"14:16", "text":"@Atlas !new"},
+      {"who":"Atlas", "role":"bot", "time":"14:16", "text":"Your next mention in this channel will start a new session."}
+    ]
+  },
+  {
+    "file": "media-work",
+    "channel": "media-updates",
+    "title": "Keep long-running work bounded by the request",
+    "subtitle": "Delta-only updates · progress · cancellation",
+    "tags": ["No default time cutoff", "User-scoped controls", "No bot loops"],
+    "messages": [
+      {"who":"Alex", "role":"human", "time":"18:03", "text":"@Atlas Compare new remote files against the saved inventory and update only changed Plex folders. Initial import is already complete. Do not run a whole-library scan."},
+      {"who":"Atlas", "role":"bot", "time":"18:03", "text":"Request accepted. Waiting for the shared workspace, then starting the agent."},
+      {"who":"Atlas", "role":"bot", "time":"18:05", "text":"Still working or waiting for the workspace lock (120s elapsed). Use !cancel with a mention to stop your turn.", "badge":"LONG JOB"},
+      {"who":"Alex", "role":"human", "time":"18:06", "text":"@Atlas !status"},
+      {"who":"Atlas", "role":"bot", "time":"18:06", "text":"Your turn is running or waiting for the workspace lock. 0 of your turns queued; 0 queued in total."},
+      {"who":"Atlas", "role":"bot", "time":"18:08", "text":"The changed folders were refreshed and the newly added files are visible. No whole-library scan was started. The next scheduled run will compare against the updated inventory.", "badge":"DELTA VERIFIED"}
+    ]
+  }
+]
