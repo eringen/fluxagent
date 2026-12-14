@@ -10,11 +10,6 @@ Run one bot per agent. When bots share a workspace, they share a lock so their
 turns cannot edit it simultaneously. No task database, Agentwork checkout, or
 private server configuration is required.
 
-![Project task and dashboard workflow](docs/screenshots/project-work.png)
-
-*Illustrated conversation demo with fictional people, messages, and results.
-These screenshots are rendered documentation examples, not live Fluxer captures.*
-
 ## What it does
 
 - **Explicit mentions only.** Prompts and controls must mention the bot, come
@@ -140,11 +135,6 @@ a website after testing the final change.
        the build, and deploy the site with the existing deployment process.
 ```
 
-![Release workflow demo](docs/screenshots/release-work.png)
-
-*Fictional release conversation. Publishing accounts and deployment permissions
-must already be configured; these outcomes are illustrative.*
-
 ### Delta-only media updates and long jobs
 
 Carry explicit operational constraints into the agent request:
@@ -156,11 +146,6 @@ Carry explicit operational constraints into the agent request:
 @Coder !status
 @Coder !cancel
 ```
-
-![Delta-only media workflow demo](docs/screenshots/media-work.png)
-
-*Fictional media-update conversation. The bridge does not implement Plex scanning
-or enforce domain-specific constraints; the agent and updater must honor them.*
 
 ## How it works
 
@@ -207,16 +192,6 @@ real shared locks, cancellation, secret handling, and setup commands. No live
 bot connection or paid model call is part of the test suite. A new deployment
 still needs its own authorized mention round-trip after configuration.
 
-Recreate the documentation images with installed Google Chrome:
-
-```sh
-npm run screenshots
-```
-
-Set `PLAYWRIGHT_CHROME` to another Chromium executable if needed. The images use
-[fictional conversation fixtures](examples/conversations.json), not private chat
-history. Playwright is a development dependency only.
-
 ## Project layout
 
 | Path | Purpose |
@@ -226,9 +201,9 @@ history. Playwright is a development dependency only.
 | `src/adapters.mjs` | CLI arguments and final-response contracts |
 | `src/runner.mjs`, `src/worker.mjs` | Bounded subprocess execution |
 | `scripts/locked-run.py` | Shared and per-instance kernel locks |
-| `examples/` | Generic config, adapter, and conversation examples |
+| `examples/` | Generic configuration and adapter examples |
 | `test/` | Offline regression tests |
-| `docs/` | Setup details and screenshot gallery |
+| `docs/` | Setup and adapter guides |
 
 ## License
 
