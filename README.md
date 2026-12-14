@@ -10,6 +10,10 @@ Run one bot per agent. When bots share a workspace, they share a lock so their
 turns cannot edit it simultaneously. No task database, Agentwork checkout, or
 private server configuration is required.
 
+![Codex and agy replying in a real Fluxer project channel](docs/screenshots/fluxer-agents.png)
+
+*A real Fluxer project channel from the maintainer's agent workflow.*
+
 ## What it does
 
 - **Explicit mentions only.** Prompts and controls must mention the bot, come
