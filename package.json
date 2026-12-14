@@ -15,13 +15,9 @@
     "start": "node src/cli.mjs start",
     "test": "node --test test/*.test.mjs",
     "check": "node scripts/check.mjs",
-    "doctor": "node src/cli.mjs doctor",
-    "screenshots": "node scripts/screenshots.mjs"
+    "doctor": "node src/cli.mjs doctor"
   },
   "dependencies": {
     "@fluxerjs/core": "3.5.0"
-  },
-  "devDependencies": {
-    "@playwright/test": "1.66.0"
   }
 }
